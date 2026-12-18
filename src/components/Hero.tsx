@@ -17,7 +17,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           {/* Left Column */}
           <div className="lg:col-span-7">
-            <p className="text-sm font-semibold tracking-wide text-[#1D4ED8]">
+            <p className="text-sm font-semibold tracking-wide text-[#B91C1C]">
               {SITE_CONFIG.practiceSubtitle}
             </p>
 
@@ -36,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
               <button
                 type="button"
                 onClick={onBookClick}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1E40AF] transition-colors whitespace-nowrap shrink-0 sm:text-base"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B91C1C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#991B1B] transition-colors whitespace-nowrap shrink-0 sm:text-base"
               >
                 Book a 15-Min Chemistry Call
               </button>
@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
               <button
                 type="button"
                 onClick={onQuizClick}
-                className="inline-flex min-h-[48px] items-center gap-2 px-2 py-3 text-sm font-semibold text-[#18181B] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 group sm:text-base"
+                className="inline-flex min-h-[48px] items-center gap-2 px-2 py-3 text-sm font-semibold text-[#18181B] hover:text-[#B91C1C] transition-colors whitespace-nowrap shrink-0 group sm:text-base"
               >
                 <span>Take the 2-Min Leadership Checkup</span>
                 <ArrowRight
@@ -68,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center p-6 text-center">
-                  <span className="font-display text-lg font-semibold text-[#1D4ED8]">
+                  <span className="font-display text-lg font-semibold text-[#B91C1C]">
                     {SITE_CONFIG.coachName} · 60-Second Intro
                   </span>
                 </div>
@@ -88,7 +88,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
                   type="button"
                   onClick={() => setVideoOpen(true)}
                   aria-label="Play 60-second introduction video from Beth Maguire"
-                  className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#1D4ED8] shadow-md hover:bg-[#EFF6FF] transition-transform hover:scale-105"
+                  className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#B91C1C] shadow-md hover:bg-[#FEF2F2] transition-transform hover:scale-105"
                 >
                   <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
                 </button>
@@ -102,7 +102,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
           {ROI_RESEARCH.map((item) => (
             <div key={item.stat}>
               <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-3xl font-bold text-[#1D4ED8] tabular-nums">
+                <span className="font-display text-3xl font-bold text-[#B91C1C] tabular-nums">
                   {item.stat}
                 </span>
                 <span className="text-xs font-medium text-[#71717A]">{item.source}</span>
@@ -143,7 +143,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
 
             <div className="p-6 space-y-5">
               <div className="rounded-xl bg-[#18181B] aspect-video flex flex-col items-center justify-center p-6 text-center text-white">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#93C5FD]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#FCA5A5]">
                   60-Second Video Placeholder
                 </p>
                 <p className="mt-2 max-w-md font-display text-lg font-semibold">
@@ -164,7 +164,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, onQuizClick }) => {
                     setVideoOpen(false);
                     onBookClick();
                   }}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1E40AF] transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B] transition-colors"
                 >
                   Book a 15-Min Chemistry Call
                 </button>

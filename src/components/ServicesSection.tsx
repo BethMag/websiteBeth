@@ -11,7 +11,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     <section id="services" className="border-t border-[#E4E4E7] bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-[1160px] px-6">
         <div className="max-w-xl">
-          <p className="text-sm font-semibold text-[#1D4ED8]">Services</p>
+          <p className="text-sm font-semibold text-[#B91C1C]">Services</p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#18181B] text-balance sm:text-4xl">
             How we can work together.
           </h2>
@@ -25,7 +25,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono font-semibold text-[#1D4ED8] tabular-nums">
+                  <span className="font-mono font-semibold text-[#B91C1C] tabular-nums">
                     {service.number}
                   </span>
                   <span className="font-medium text-[#52525B] tabular-nums">
@@ -37,7 +37,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   {service.title}
                 </h3>
 
-                <p className="mt-1.5 text-sm font-semibold text-[#1D4ED8]">{service.whoFor}</p>
+                <p className="mt-1.5 text-sm font-semibold text-[#B91C1C]">{service.whoFor}</p>
 
                 <p className="mt-4 text-sm leading-relaxed text-[#52525B] sm:text-base">
                   {service.description}
@@ -48,7 +48,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 <button
                   type="button"
                   onClick={() => onSelectService(service.title)}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#1D4ED8] bg-white px-4 py-2.5 text-sm font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white transition-colors whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B91C1C] bg-white px-4 py-2.5 text-sm font-semibold text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white transition-colors whitespace-nowrap"
                 >
                   <span>{service.ctaLabel}</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />

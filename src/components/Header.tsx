@@ -20,7 +20,7 @@ export const Header: React.FC<HeaderProps> = ({ onBookClick }) => {
     <header className="sticky top-0 z-40 border-b border-[#E4E4E7] bg-white/95 backdrop-blur-sm">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#1D4ED8] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#B91C1C] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
       >
         Skip to main content
       </a>
@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({ onBookClick }) => {
             <a
               key={item.href}
               href={item.href}
-              className="py-1.5 hover:text-[#18181B] hover:underline underline-offset-4 decoration-2 decoration-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
+              className="py-1.5 hover:text-[#18181B] hover:underline underline-offset-4 decoration-2 decoration-[#B91C1C] transition-colors whitespace-nowrap shrink-0"
             >
               {item.label}
             </a>
@@ -55,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({ onBookClick }) => {
               setMobileOpen(false);
               onBookClick();
             }}
-            className="hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#B91C1C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#991B1B] transition-colors whitespace-nowrap shrink-0"
           >
             Book a Chemistry Call
           </button>
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({ onBookClick }) => {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="min-h-[44px] flex items-center hover:text-[#1D4ED8]"
+                className="min-h-[44px] flex items-center hover:text-[#B91C1C]"
               >
                 {item.label}
               </a>
@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({ onBookClick }) => {
                 setMobileOpen(false);
                 onBookClick();
               }}
-              className="mt-3 min-h-[44px] w-full rounded-lg bg-[#1D4ED8] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#1E40AF]"
+              className="mt-3 min-h-[44px] w-full rounded-lg bg-[#B91C1C] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#991B1B]"
             >
               Book a Chemistry Call
             </button>

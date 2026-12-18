@@ -21,7 +21,7 @@ export default defineConfig(() => {
           name: 'Beth Maguire — Executive & Leadership Coaching',
           short_name: 'Beth Maguire',
           description: 'Executive coaching in Dublin & Ireland, Everything DiSC leadership offsites, and the 2-minute Team Functioning Checkup.',
-          theme_color: '#1D4ED8',
+          theme_color: '#B91C1C',
           background_color: '#FFFFFF',
           display: 'standalone',
           start_url: base,

@@ -115,7 +115,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
           {/* Left Column */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="text-sm font-semibold text-[#1D4ED8]">
+              <p className="text-sm font-semibold text-[#B91C1C]">
                 Book a 15-Min Chemistry Call
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#18181B] text-balance sm:text-4xl">
@@ -127,27 +127,27 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
 
               <div className="mt-8 space-y-4 border-t border-[#E4E4E7] pt-6 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                   <span className="font-medium text-[#18181B]">{SITE_CONFIG.locationNote}</span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="font-medium text-[#18181B] hover:text-[#1D4ED8] underline underline-offset-4"
+                    className="font-medium text-[#18181B] hover:text-[#B91C1C] underline underline-offset-4"
                   >
                     {SITE_CONFIG.email}
                   </a>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Linkedin className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                  <Linkedin className="h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                   <a
                     href={SITE_CONFIG.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-[#18181B] hover:text-[#1D4ED8] underline underline-offset-4"
+                    className="font-medium text-[#18181B] hover:text-[#B91C1C] underline underline-offset-4"
                   >
                     LinkedIn
                   </a>
@@ -176,7 +176,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                 <div className="space-y-5" role="status" aria-live="polite">
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="mt-0.5 h-6 w-6 shrink-0 text-[#1D4ED8]"
+                      className="mt-0.5 h-6 w-6 shrink-0 text-[#B91C1C]"
                       aria-hidden="true"
                     />
                     <div>
@@ -197,7 +197,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#1D4ED8] bg-white px-4 py-2 text-sm font-semibold text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B91C1C] bg-white px-4 py-2 text-sm font-semibold text-[#B91C1C] hover:bg-[#FEF2F2] transition-colors"
                     >
                       <Copy className="h-4 w-4" aria-hidden="true" />
                       <span>{copied ? 'Copied' : 'Copy Summary'}</span>
@@ -254,7 +254,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                           if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: undefined }));
                         }}
                         placeholder="Aoife Byrne"
-                        className={`mt-1.5 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D4ED8] focus:outline-none ${
+                        className={`mt-1.5 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#B91C1C] focus:outline-none ${
                           fieldErrors.name ? 'border-[#B91C1C]' : 'border-[#D4D4D8]'
                         }`}
                       />
@@ -282,7 +282,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                           if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: undefined }));
                         }}
                         placeholder="aoife@company.ie"
-                        className={`mt-1.5 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D4ED8] focus:outline-none ${
+                        className={`mt-1.5 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#B91C1C] focus:outline-none ${
                           fieldErrors.email ? 'border-[#B91C1C]' : 'border-[#D4D4D8]'
                         }`}
                       />
@@ -304,7 +304,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                       type="text"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 text-sm text-[#18181B] focus:border-[#1D4ED8] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-2.5 text-sm text-[#18181B] focus:border-[#B91C1C] focus:outline-none"
                     />
                   </div>
 
@@ -327,7 +327,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                         }
                       }}
                       placeholder="A short note on your team or preferred call times."
-                      className={`mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D4ED8] focus:outline-none ${
+                      className={`mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#B91C1C] focus:outline-none ${
                         fieldErrors.message ? 'border-[#B91C1C]' : 'border-[#D4D4D8]'
                       }`}
                     />
@@ -341,7 +341,7 @@ export const BookingFooterSection: React.FC<BookingFooterSectionProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1E40AF] disabled:opacity-70 transition-colors sm:w-auto sm:text-base"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#B91C1C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#991B1B] disabled:opacity-70 transition-colors sm:w-auto sm:text-base"
                   >
                     {isSubmitting && (
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

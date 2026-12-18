@@ -20,7 +20,7 @@ export const TrustBar: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#1D4ED8]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#B91C1C]">
             {ACCREDITATIONS.map((item, idx) => (
               <React.Fragment key={item}>
                 <span>{item}</span>

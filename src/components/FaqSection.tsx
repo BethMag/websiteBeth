@@ -14,7 +14,7 @@ export const FaqSection: React.FC = () => {
       <div className="mx-auto max-w-[1160px] px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
-            <p className="text-sm font-semibold text-[#1D4ED8]">FAQs</p>
+            <p className="text-sm font-semibold text-[#B91C1C]">FAQs</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#18181B] text-balance sm:text-4xl">
               Straight answers.
             </h2>
@@ -36,11 +36,11 @@ export const FaqSection: React.FC = () => {
                         aria-controls={`faq-panel-${item.id}`}
                         id={`faq-btn-${item.id}`}
                         onClick={() => toggleItem(item.id)}
-                        className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left font-display text-base font-semibold text-[#18181B] hover:text-[#1D4ED8] transition-colors sm:text-lg"
+                        className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left font-display text-base font-semibold text-[#18181B] hover:text-[#B91C1C] transition-colors sm:text-lg"
                       >
                         <span>{item.question}</span>
                         <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#1D4ED8] transition-transform duration-200 ${
+                          className={`h-5 w-5 shrink-0 text-[#B91C1C] transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                           aria-hidden="true"

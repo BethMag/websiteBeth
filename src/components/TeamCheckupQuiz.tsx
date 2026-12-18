@@ -103,7 +103,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
       <div className="mx-auto max-w-[1160px] px-6">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <p className="text-sm font-semibold text-[#1D4ED8]">Free 2-Minute Checkup</p>
+            <p className="text-sm font-semibold text-[#B91C1C]">Free 2-Minute Checkup</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#18181B] text-balance sm:text-4xl">
               How well is your team functioning right now?
             </h2>
@@ -155,7 +155,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                 return (
                   <fieldset key={q.id} className="py-6">
                     <legend className="sr-only">{q.prompt}</legend>
-                    <p className="text-xs font-semibold text-[#1D4ED8]">
+                    <p className="text-xs font-semibold text-[#B91C1C]">
                       {q.number} · {q.dimension}
                     </p>
                     <p className="mt-1.5 font-display text-base font-semibold text-[#18181B] sm:text-lg">
@@ -173,15 +173,15 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                             onClick={() => handleSelectOption(q.id, opt.points)}
                             className={`flex min-h-[44px] w-full items-center justify-between gap-4 rounded-lg border px-4 py-2.5 text-left text-sm transition-colors ${
                               isSelected
-                                ? 'border-[#1D4ED8] bg-[#EFF6FF] font-semibold text-[#18181B]'
-                                : 'border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#93C5FD] hover:text-[#18181B]'
+                                ? 'border-[#B91C1C] bg-[#FEF2F2] font-semibold text-[#18181B]'
+                                : 'border-[#E4E4E7] bg-white text-[#3F3F46] hover:border-[#FCA5A5] hover:text-[#18181B]'
                             }`}
                           >
                             <span>{opt.label}</span>
                             <span
                               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                                 isSelected
-                                  ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                                  ? 'border-[#B91C1C] bg-[#B91C1C] text-white'
                                   : 'border-[#D4D4D8] bg-white'
                               }`}
                               aria-hidden="true"
@@ -221,7 +221,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                   <div className="py-8">
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E4E4E7]">
                       <div
-                        className="h-full bg-[#1D4ED8] transition-all duration-200"
+                        className="h-full bg-[#B91C1C] transition-all duration-200"
                         style={{
                           width: `${(answeredCount / TEAM_QUIZ_QUESTIONS.length) * 100}%`,
                         }}
@@ -237,7 +237,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                 ) : (
                   <div className="pt-6 space-y-5">
                     <div>
-                      <p className="font-mono text-xs font-semibold text-[#1D4ED8] tabular-nums">
+                      <p className="font-mono text-xs font-semibold text-[#B91C1C] tabular-nums">
                         {totalScore} / 15 · {resultTier.range}
                       </p>
                       <h3 className="mt-1 font-display text-2xl font-bold text-[#18181B]">
@@ -247,7 +247,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                     </div>
 
                     <div className="rounded-xl bg-white border border-[#E4E4E7] p-4">
-                      <p className="text-xs font-bold text-[#1D4ED8]">Quick Win</p>
+                      <p className="text-xs font-bold text-[#B91C1C]">Quick Win</p>
                       <p className="mt-1 text-sm font-medium text-[#18181B] leading-relaxed">
                         {resultTier.quickWin}
                       </p>
@@ -256,7 +256,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                     <ul className="space-y-2 text-sm text-[#3F3F46]">
                       {resultTier.improveTips.map((tip) => (
                         <li key={tip} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                           <span>{tip}</span>
                         </li>
                       ))}
@@ -264,7 +264,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
 
                     <div className="border-t border-[#E4E4E7] pt-4">
                       {breakdownSent ? (
-                        <div className="flex items-center gap-2 rounded-lg bg-[#EFF6FF] p-3 text-sm font-medium text-[#1D4ED8]">
+                        <div className="flex items-center gap-2 rounded-lg bg-[#FEF2F2] p-3 text-sm font-medium text-[#B91C1C]">
                           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                           <span>Sent to {breakdownEmail}.</span>
                         </div>
@@ -286,12 +286,12 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                                 if (emailError) setEmailError('');
                               }}
                               placeholder="you@company.ie"
-                              className="min-h-[42px] flex-1 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D4ED8] focus:outline-none"
+                              className="min-h-[42px] flex-1 rounded-lg border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#B91C1C] focus:outline-none"
                             />
                             <button
                               type="submit"
                               disabled={isSendingBreakdown}
-                              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#1D4ED8] bg-white px-4 py-2 text-xs font-semibold text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors whitespace-nowrap shrink-0"
+                              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#B91C1C] bg-white px-4 py-2 text-xs font-semibold text-[#B91C1C] hover:bg-[#FEF2F2] transition-colors whitespace-nowrap shrink-0"
                             >
                               {isSendingBreakdown && (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -313,7 +313,7 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
                           `15-Min Chemistry Call (Checkup: ${totalScore}/15 — ${resultTier.title})`
                         )
                       }
-                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1E40AF] transition-colors"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#B91C1C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#991B1B] transition-colors"
                     >
                       <span>Book a Free 15-Minute Call</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -363,11 +363,11 @@ export const TeamCheckupQuiz: React.FC<TeamCheckupQuizProps> = ({ onBookFromQuiz
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
                 <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
-                  <p className="text-sm font-bold text-[#1D4ED8]">Working Together</p>
+                  <p className="text-sm font-bold text-[#B91C1C]">Working Together</p>
                   <ul className="mt-3 space-y-2 text-sm text-[#18181B]">
                     {discInfo.workBestWith.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
