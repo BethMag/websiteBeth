@@ -9,99 +9,294 @@ export const MEDIA = {
 };
 
 export const SITE_CONFIG = {
-  brandName: 'CommonGround',
-  practiceTagline: 'Team Development & Everything DiSC® Practice',
-  practitionerName: 'Beth Maguire',
-  practitionerCredentials: 'Certified Everything DiSC® Practitioner · Team Coach',
-  email: 'hello@commongroundpeople.com',
-  locationNote: 'In-person across the UK & Ireland · Live virtual worldwide',
+  coachName: 'Beth Maguire',
+  brandName: 'Beth Maguire',
+  practiceSubtitle: 'Executive & Leadership Coaching · Dublin & Ireland',
+  oneLineHook: 'Develop your people. Build stronger teams. See the ROI.',
+  subHeadline:
+    'Practical 1-on-1 executive coaching, Everything DiSC® leadership offsites, and team change support—in-person in Dublin & Ireland, and online.',
+  email: 'hello@bethmaguirecoaching.ie',
+  linkedinUrl: 'https://www.linkedin.com',
+  locationNote: 'Dublin, Ireland (In-person & Online)',
   copyrightYear: '2026',
 };
 
-export const QUICK_FACTS = [
-  { label: 'Delivery Format', value: 'In-Person & Virtual' },
-  { label: 'Ideal Group Size', value: '6 to 40 People' },
-  { label: 'Session Length', value: 'Half-Day to 2 Days' },
-  { label: 'Core Assessment', value: 'Everything DiSC®' },
+export const ROI_RESEARCH = [
+  {
+    stat: '70%',
+    claim: 'of team engagement variance comes down to the manager',
+    source: 'Gallup',
+  },
+  {
+    stat: '7×',
+    claim: 'median return on investment from executive coaching',
+    source: 'ICF & PwC',
+  },
+  {
+    stat: '#1',
+    claim: 'driver of team performance is psychological safety & clarity',
+    source: 'McKinsey',
+  },
 ];
 
-export interface ServiceOffer {
+export const TRUST_CLIENTS = [
+  'Northbridge Health Tech',
+  'Harbour & Co. Advisory',
+  'Celtic Grid Energy',
+  'Liffey BioLabs',
+  'Mercer & Byrne Legal',
+];
+
+export const ACCREDITATIONS = [
+  'Certified Everything DiSC® Practitioner',
+  'Executive & Leadership Coach',
+  'Dublin & Online',
+];
+
+export interface QuizOption {
+  label: string;
+  points: 1 | 2 | 3;
+}
+
+export interface QuizQuestion {
+  id: string;
+  number: string;
+  dimension: string;
+  prompt: string;
+  options: QuizOption[];
+}
+
+export const TEAM_QUIZ_QUESTIONS: QuizQuestion[] = [
+  {
+    id: 'q1',
+    number: '01',
+    dimension: 'Effectiveness',
+    prompt: "When a big problem lands on your team's desk, what usually happens?",
+    options: [
+      { label: 'It lands back on my plate to fix.', points: 1 },
+      { label: 'I step in to guide them through most of it.', points: 2 },
+      { label: 'My team handles it and updates me on the outcome.', points: 3 },
+    ],
+  },
+  {
+    id: 'q2',
+    number: '02',
+    dimension: 'Performance',
+    prompt: "How clear are your team's top 3 priorities this month?",
+    options: [
+      { label: 'Everyone would probably give a different answer.', points: 1 },
+      { label: 'Mostly clear, though urgent fires keep derailing us.', points: 2 },
+      { label: 'Crystal clear—everyone knows what matters most.', points: 3 },
+    ],
+  },
+  {
+    id: 'q3',
+    number: '03',
+    dimension: 'Focus',
+    prompt: 'How much of your week goes to big-picture thinking vs. daily firefighting?',
+    options: [
+      { label: 'Almost all firefighting.', points: 1 },
+      { label: 'About 70% firefighting, 30% strategy.', points: 2 },
+      { label: 'Protected time every week for strategy and growth.', points: 3 },
+    ],
+  },
+  {
+    id: 'q4',
+    number: '04',
+    dimension: 'Communication & Safety',
+    prompt: 'How do you handle tough feedback with someone on your team?',
+    options: [
+      { label: 'I tend to put it off or soften it too much.', points: 1 },
+      { label: 'I say it eventually, once frustration builds up.', points: 2 },
+      { label: 'Direct, respectful, and handled early.', points: 3 },
+    ],
+  },
+  {
+    id: 'q5',
+    number: '05',
+    dimension: 'Team Autonomy',
+    prompt: 'If you took two full weeks off with no laptop, what would happen?',
+    options: [
+      { label: 'Things would stall or blow up.', points: 1 },
+      { label: 'It would survive, with a few messy handovers.', points: 2 },
+      { label: 'It would run smoothly without me.', points: 3 },
+    ],
+  },
+];
+
+export interface QuizResultTier {
+  id: 'firefighter' | 'builder' | 'strategic';
+  range: string;
+  title: string;
+  summary: string;
+  quickWin: string;
+  improveTips: string[];
+}
+
+export const QUIZ_RESULT_TIERS: Record<'firefighter' | 'builder' | 'strategic', QuizResultTier> = {
+  firefighter: {
+    id: 'firefighter',
+    range: '5–8 pts',
+    title: 'The Firefighter',
+    summary: 'Carrying too much of the load yourself.',
+    quickWin: 'Pick one recurring task this week and hand over full ownership.',
+    improveTips: [
+      'Agree clear decision boundaries so issues stay with the owner.',
+      'Hold candid, calm check-ins early so people feel safe raising blockers.',
+    ],
+  },
+  builder: {
+    id: 'builder',
+    range: '9–12 pts',
+    title: 'The Steady Builder',
+    summary: 'Solid foundations, but still the bottleneck on big calls.',
+    quickWin: 'Block 2 hours every Friday for strategy only—no emails, no Slack.',
+    improveTips: [
+      'Write down the top 3 team priorities every month and cut noise.',
+      'Use Everything DiSC® so colleagues challenge ideas openly without friction.',
+    ],
+  },
+  strategic: {
+    id: 'strategic',
+    range: '13–15 pts',
+    title: 'The Strategic Leader',
+    summary: 'Strong team and clear focus.',
+    quickWin: 'Shift focus to developing your next layer of leaders so the business scales without you.',
+    improveTips: [
+      'Coach managers to develop their own reports rather than solving upward.',
+      'Keep trust high through deliberate alignment during periods of growth.',
+    ],
+  },
+};
+
+export interface CaseStudy {
+  id: string;
+  clientName: string;
+  jobTitle: string;
+  company: string;
+  challenge: string;
+  whatWeDid: string;
+  result: string;
+}
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'case-1',
+    clientName: 'Claire Henderson',
+    jobTitle: 'VP of Operations',
+    company: 'Northbridge Health Tech, Dublin',
+    challenge:
+      'Product and commercial leads were talking past each other in weekly meetings, pulling the VP into constant escalations.',
+    whatWeDid:
+      'Ran an Everything DiSC® Leadership Offsite in Dublin plus three focused communication and ownership clinics.',
+    result:
+      'Escalation meetings dropped by 50% in one quarter and two major rollouts delivered on schedule.',
+  },
+  {
+    id: 'case-2',
+    clientName: 'Marcus Gallagher',
+    jobTitle: 'Managing Director',
+    company: 'Harbour & Co. Advisory, Ireland',
+    challenge:
+      'After merging two regional teams, polite avoidance slowed client handovers and left senior managers burnt out.',
+    whatWeDid:
+      'Delivered 1-on-1 coaching for three practice heads alongside a Team Change & Safety workshop.',
+    result:
+      '40% faster decisions on joint client bids and 100% retention of senior staff across the first year.',
+  },
+  {
+    id: 'case-3',
+    clientName: 'Niamh Kavanagh',
+    jobTitle: 'Chief Financial Officer',
+    company: 'Celtic Grid Energy, Dublin',
+    challenge:
+      'Newly promoted directors worked in silos, spending most of their week firefighting instead of leading.',
+    whatWeDid:
+      'Paired 6 months of 1-on-1 executive coaching with a leadership cadence reset and delegation charter.',
+    result:
+      'Each director reclaimed 6+ hours weekly for strategy and team engagement scores rose by 24 points.',
+  },
+];
+
+export interface CoreService {
   id: string;
   number: string;
   title: string;
-  subtitle: string;
+  whoFor: string;
   duration: string;
-  groupSize: string;
-  summary: string;
-  deliverables: string[];
-  featured?: boolean;
+  description: string;
+  ctaLabel: string;
 }
 
-export const SERVICE_OFFERS: ServiceOffer[] = [
+export const CORE_SERVICES: CoreService[] = [
   {
-    id: 'disc-team-workshop',
-    number: '01.',
-    title: 'Everything DiSC® Team Workshop',
-    subtitle: 'For intact teams wanting clearer communication and stronger trust',
-    duration: 'Half-Day or Full-Day',
-    groupSize: '6–30 people',
-    summary:
-      'Every team member completes a 15-minute Everything DiSC® assessment before we meet. In the workshop, we turn those insights into plain-English working agreements—how your team runs meetings, gives feedback, and handles disagreement without friction.',
-    deliverables: [
-      'Individual 20-page Everything DiSC® Workplace profile for every participant',
-      'Facilitated Team Culture Map showing strengths and communication gaps',
-      'Practical 90-day team communication playbook written during the session',
-    ],
-    featured: true,
+    id: 'executive-coaching',
+    number: '01',
+    title: '1-on-1 Executive Coaching',
+    whoFor: 'CEOs, founders & senior leaders',
+    duration: '3–6 months · Bi-weekly',
+    description:
+      'Confidential thinking partnership focused on real calls—delegating without losing standards, leading boards, and stepping out of daily firefighting.',
+    ctaLabel: 'Enquire About Coaching',
   },
   {
-    id: 'fast-forming-teams',
-    number: '02.',
-    title: 'Fast-Forming & Leadership Alignment',
-    subtitle: 'For newly formed, merged, or rapidly scaling teams',
-    duration: '1 Day Offsite or Two 3-Hour Sprints',
-    groupSize: '6–20 people',
-    summary:
-      'Skip six months of quiet misunderstandings. Built for new project teams, post-reorg departments, and senior leadership groups who need to establish trust, decision-making norms, and clear accountability quickly.',
-    deliverables: [
-      'Pre-session leader alignment briefing and team diagnostic',
-      'Everything DiSC® Agile EQ or Management profiles tailored to roles',
-      'Signed-off Team Charter covering roles, feedback, and decision cadence',
-    ],
+    id: 'leadership-offsites',
+    number: '02',
+    title: 'Leadership Team Offsites',
+    whoFor: 'Leadership & intact teams (6–30 people)',
+    duration: 'Half-day or full-day',
+    description:
+      'Built around Everything DiSC®, we turn style insights into practical working agreements—how your team debates, decides, and follows through.',
+    ctaLabel: 'Plan a Team Offsite',
   },
   {
-    id: 'coaching-follow-through',
-    number: '03.',
-    title: 'Manager Coaching & 90-Day Follow-Through',
-    subtitle: 'So the workshop insights stick on Monday morning',
-    duration: '30 & 90-Day Check-Ins',
-    groupSize: 'Managers + Whole Team',
-    summary:
-      'Most workshops fade once busy weeks return. Follow-up sessions embed DiSC® into your real 1-on-1s, project retrospectives, and hiring conversations so growth lasts beyond the offsite.',
-    deliverables: [
-      'Two 60-minute team follow-up clinics at 30 and 90 days',
-      'Manager quick-reference guide for adapting 1:1 coaching by style',
-      'Access to Everything DiSC® Catalyst comparison platform for ongoing use',
-    ],
+    id: 'team-change',
+    number: '03',
+    title: 'Team Change & Alignment',
+    whoFor: 'Merging, scaling, or restructuring teams',
+    duration: '6–12 weeks · Custom sprints',
+    description:
+      'Skip months of cautious guesswork after a shift. Build psychological safety fast, clarify ownership, and keep delivery steady.',
+    ctaLabel: 'Discuss Team Change',
   },
 ];
 
-export const INCLUDED_EVERY_TIME = [
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
   {
-    title: 'Pre-Work Handled End-to-End',
-    detail: 'We manage all participant assessment invites, reminders, and report generation.',
+    id: 'pricing',
+    question: 'What is the ballpark pricing?',
+    answer:
+      '1-on-1 executive coaching typically ranges from €2,400 to €4,800 depending on duration. Leadership team offsites start from €2,200 for a half-day session plus individual Everything DiSC® profiles.',
   },
   {
-    title: 'Zero Corporate Jargon',
-    detail: 'Interactive, grounded facilitation focused on real conversations your team actually has.',
+    id: 'location',
+    question: 'Do you work in-person in Dublin or remotely?',
+    answer:
+      'Both. I run in-person sessions and offsites across Dublin and Ireland, and work live online with distributed leadership teams.',
   },
   {
-    title: 'Tailored to Your Real Context',
-    detail: 'A 30-minute discovery briefing shapes every exercise around your current team challenges.',
+    id: 'timeline',
+    question: 'What is the typical timeline?',
+    answer:
+      '1-on-1 coaching begins within two weeks and runs 3 to 6 months. Team offsites can go from initial briefing to workshop day in 10 business days.',
   },
   {
-    title: 'Tangible Monday-Morning Tools',
-    detail: 'Every participant leaves with printed/digital reference cards and clear next actions.',
+    id: 'chemistry-call',
+    question: 'How does the 15-minute Chemistry Call work?',
+    answer:
+      'A direct 15-minute conversation to hear what is happening in your role or team, check fit, and outline clear next steps. Zero hard sell.',
+  },
+  {
+    id: 'sponsorship',
+    question: 'Can my company sponsor coaching through our L&D budget?',
+    answer:
+      'Yes. Most clients are company-sponsored. I provide a clear 1-page business case and standard corporate invoicing.',
   },
 ];
 
@@ -110,17 +305,11 @@ export type DiscKey = 'D' | 'i' | 'S' | 'C';
 export interface DiscStyleInfo {
   key: DiscKey;
   name: string;
-  shapeLabel: string;
   paceAndFocus: string;
   tagline: string;
   color: string;
   softBg: string;
-  borderColor: string;
-  priorities: string[];
-  strengths: string[];
-  underPressure: string;
   workBestWith: string[];
-  avoidDoing: string[];
   growthEdge: string;
 }
 
@@ -128,179 +317,53 @@ export const DISC_STYLES: Record<DiscKey, DiscStyleInfo> = {
   D: {
     key: 'D',
     name: 'Dominance',
-    shapeLabel: 'Triangle',
     paceAndFocus: 'Fast-paced · Task-focused',
-    tagline: 'Direct, results-focused, decisive, and comfortable with challenge',
-    color: '#B91C1C', // 6.47:1 contrast on white
+    tagline: 'Direct, results-focused, and decisive.',
+    color: '#B91C1C',
     softBg: '#FEF2F2',
-    borderColor: '#B91C1C',
-    priorities: ['Getting immediate results', 'Taking action quickly', 'Challenging the status quo'],
-    strengths: [
-      'Keeps teams moving when decisions stall',
-      'Addresses difficult problems head-on without hedging',
-      'Sets ambitious goals and owns accountability',
-    ],
-    underPressure:
-      'Can come across as blunt, impatient with long deliberation, or overly focused on speed at the expense of buy-in.',
     workBestWith: [
-      'Lead with the bottom line first, then share supporting detail if asked',
-      'Focus on outcomes, options, and clear ownership',
-      'Be direct and concise—avoid rambling warm-ups',
+      'Lead with the bottom line first, then detail if asked.',
+      'Focus on outcomes and clear ownership.',
     ],
-    avoidDoing: [
-      'Burying the main decision under five minutes of backstory',
-      'Taking a direct question as a personal criticism',
-    ],
-    growthEdge: 'Slowing down long enough to explain the "why" and bring quieter voices into the room.',
+    growthEdge: 'Slowing down to explain the "why" and invite quieter voices.',
   },
   i: {
     key: 'i',
     name: 'Influence',
-    shapeLabel: 'Circle',
     paceAndFocus: 'Fast-paced · People-focused',
-    tagline: 'Enthusiastic, collaborative, expressive, and energized by people',
-    color: '#9A3412', // 7.1:1 contrast on white (deep vibrant burnt orange)
+    tagline: 'Collaborative, expressive, and energized by people.',
+    color: '#C2410C',
     softBg: '#FFF7ED',
-    borderColor: '#C2410C',
-    priorities: ['Building momentum and energy', 'Collaborating openly', 'Inspiring shared enthusiasm'],
-    strengths: [
-      'Creates warmth, psychological safety, and connection across silos',
-      'Generates fresh ideas and keeps morale steady during change',
-      'Brings people together around a compelling vision',
-    ],
-    underPressure:
-      'May over-promise, gloss over gritty operational details, or talk through ideas before fully testing feasibility.',
     workBestWith: [
-      'Allow space for brainstorming and open conversation before locking steps',
-      'Keep the tone warm, human, and future-focused',
-      'Follow up verbal agreements with a short written summary',
+      'Leave room for open conversation before locking steps.',
+      'Follow verbal energy with a crisp written summary.',
     ],
-    avoidDoing: [
-      'Shutting down new ideas immediately with rigid criticism',
-      'Keeping communication purely cold and transactional',
-    ],
-    growthEdge: 'Pairing big-picture enthusiasm with concrete follow-through, deadlines, and quiet listening.',
+    growthEdge: 'Pairing optimism with concrete deadlines and quiet listening.',
   },
   S: {
     key: 'S',
     name: 'Steadiness',
-    shapeLabel: 'Square',
     paceAndFocus: 'Moderate-paced · People-focused',
-    tagline: 'Calm, dependable, supportive, and focused on team harmony',
-    color: '#047857', // 5.48:1 contrast on white (vivid emerald)
-    softBg: '#ECFDF5',
-    borderColor: '#047857',
-    priorities: ['Maintaining stability and trust', 'Supporting teammates consistently', 'Following through reliably'],
-    strengths: [
-      'Listens deeply and notices when someone on the team is struggling',
-      'Delivers steady, predictable quality without drama',
-      'Calms tense rooms and helps groups reach genuine consensus',
-    ],
-    underPressure:
-      'May avoid necessary conflict, say "yes" to too much, or hesitate to speak up when abrupt changes happen.',
+    tagline: 'Calm, dependable, and focused on trust.',
+    color: '#1D4ED8',
+    softBg: '#EFF6FF',
     workBestWith: [
-      'Give advance notice before major changes and explain how people are affected',
-      'Ask for their perspective directly and give time to reflect',
-      'Show sincere appreciation for behind-the-scenes reliability',
+      'Give advance notice before major changes.',
+      'Ask directly for their perspective and allow time to reflect.',
     ],
-    avoidDoing: [
-      'Forcing high-stakes decisions on the spot without context',
-      'Mistaking quiet agreement for full enthusiasm',
-    ],
-    growthEdge: 'Voicing constructive pushback early and embracing healthy disagreement as a path to stronger trust.',
+    growthEdge: 'Voicing pushback early rather than absorbing extra load.',
   },
   C: {
     key: 'C',
     name: 'Conscientiousness',
-    shapeLabel: 'Diamond',
     paceAndFocus: 'Moderate-paced · Task-focused',
-    tagline: 'Analytical, thoughtful, thorough, and committed to high standards',
-    color: '#1D4ED8', // 6.7:1 contrast on white (vivid cobalt blue)
-    softBg: '#EFF6FF',
-    borderColor: '#1D4ED8',
-    priorities: ['Ensuring accuracy and quality', 'Thinking through risks', 'Understanding the logic'],
-    strengths: [
-      'Spots flaws, edge cases, and hidden risks before they become costly',
-      'Brings structure, clarity, and rigor to complex projects',
-      'Bases recommendations on evidence rather than guesswork',
-    ],
-    underPressure:
-      'Can get stuck in analysis paralysis, appear overly critical of rough drafts, or withdraw when discussions feel chaotic.',
+    tagline: 'Analytical, thorough, and committed to quality.',
+    color: '#0369A1',
+    softBg: '#F0F9FF',
     workBestWith: [
-      'Share agendas, data, and context ahead of meetings whenever possible',
-      'Respect their need for clear expectations and logical rationale',
-      'Give space for thoughtful questions rather than rushing past details',
+      'Share agendas and data ahead of meetings.',
+      'Leave space for logical questions before deciding.',
     ],
-    avoidDoing: [
-      'Expecting instant enthusiasm for vague, untested plans',
-      'Changing project criteria mid-stream without explaining why',
-    ],
-    growthEdge: 'Sharing work-in-progress sooner and communicating standards with warmth rather than critique.',
+    growthEdge: 'Sharing work-in-progress sooner with warmth.',
   },
 };
-
-export interface TeamPreset {
-  id: string;
-  label: string;
-  description: string;
-  counts: Record<DiscKey, number>;
-}
-
-export const TEAM_PRESETS: TeamPreset[] = [
-  {
-    id: 'product-launch',
-    label: 'Product & Delivery Team',
-    description: 'Fast-moving build team balancing D/i pace with C quality checks.',
-    counts: { D: 3, i: 3, S: 1, C: 4 },
-  },
-  {
-    id: 'leadership-exec',
-    label: 'Senior Leadership Group',
-    description: 'High-drive decision makers who sometimes talk past steady planners.',
-    counts: { D: 4, i: 2, S: 1, C: 1 },
-  },
-  {
-    id: 'people-support',
-    label: 'Client & People Operations',
-    description: 'Warm, reliable team that values harmony and occasionally avoids tough calls.',
-    counts: { D: 1, i: 3, S: 5, C: 2 },
-  },
-  {
-    id: 'balanced-squad',
-    label: 'Balanced Cross-Functional',
-    description: 'Evenly spread across all four styles—rich perspective, needs clear norms.',
-    counts: { D: 2, i: 2, S: 2, C: 2 },
-  },
-];
-
-export const OUTCOMES = [
-  {
-    metric: '4.9 / 5',
-    label: 'Average participant workshop rating across 40+ facilitated teams',
-  },
-  {
-    metric: '92%',
-    label: 'Of managers report clearer 1:1 feedback conversations within 60 days',
-  },
-  {
-    metric: '100%',
-    label: 'Of teams leave with a written, agreed communication playbook',
-  },
-];
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      'Before our session, our engineering and commercial leads were talking past each other in every weekly sync. Half a day with the DiSC® Team Map gave us a shared language without any awkward icebreakers. Six months later, we still reference our team agreements when priorities shift.',
-    author: 'Claire Henderson',
-    role: 'VP of Operations',
-    company: 'Northbridge Health Tech',
-  },
-  {
-    quote:
-      'We brought Beth in right after merging two regional teams. Instead of months of cautious politeness, people understood how their colleagues actually prefer to make decisions and receive feedback. It was practical, human, and immediately useful.',
-    author: 'Marcus Gallagher',
-    role: 'Managing Director',
-    company: 'Harbour & Co. Advisory',
-  },
-];

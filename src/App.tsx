@@ -1,103 +1,63 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityBar } from './components/AccessibilityBar';
-import { ContactSection } from './components/ContactSection';
-import { DiscAppSection } from './components/DiscAppSection';
-import { FacilitatorSection } from './components/FacilitatorSection';
-import { Footer } from './components/Footer';
+import { BookingFooterSection } from './components/BookingFooterSection';
+import { CaseStudiesSection } from './components/CaseStudiesSection';
+import { FaqSection } from './components/FaqSection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { OfferSection } from './components/OfferSection';
 import { OfflineIndicator } from './components/OfflineIndicator';
-import { OutcomesSection } from './components/OutcomesSection';
+import { ServicesSection } from './components/ServicesSection';
+import { TeamCheckupQuiz } from './components/TeamCheckupQuiz';
+import { TrustBar } from './components/TrustBar';
 
 export default function App() {
-  const [prefilledScope, setPrefilledScope] = useState('');
-  const [prefilledTeamSize, setPrefilledTeamSize] = useState<number | null>(null);
-  const [isFocusMode, setIsFocusMode] = useState(false);
+  const [prefilledTopic, setPrefilledTopic] = useState('15-Min Chemistry Call');
   const [largeText, setLargeText] = useState(false);
-  const [highContrast, setHighContrast] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('a11y-large-text', largeText);
   }, [largeText]);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('a11y-high-contrast', highContrast);
-  }, [highContrast]);
-
-  const scrollTo = (id: string) => {
-    const performScroll = () => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      if (id === 'contact') {
-        setTimeout(() => {
-          document.getElementById('contact-name')?.focus({ preventScroll: true });
-        }, 450);
-      }
-    };
-
-    if (isFocusMode && id !== 'disc-app') {
-      setIsFocusMode(false);
-      setTimeout(performScroll, 60);
-      return;
+  const scrollToSection = (id: string, focusInputId?: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
-    performScroll();
+    if (focusInputId) {
+      setTimeout(() => {
+        document.getElementById(focusInputId)?.focus({ preventScroll: true });
+      }, 450);
+    }
   };
 
-  const handleSelectOffer = (offerTitle: string) => {
-    setPrefilledScope(offerTitle);
-    scrollTo('contact');
-  };
-
-  const handleApplyScope = (scopeSummary: string, teamSize: number) => {
-    setPrefilledScope(scopeSummary);
-    setPrefilledTeamSize(teamSize);
-    scrollTo('contact');
+  const handleBookClick = (topic?: string) => {
+    if (topic) {
+      setPrefilledTopic(topic);
+    }
+    scrollToSection('contact', 'booking-name');
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0B1F17]">
-      <Header
-        onBookClick={() => scrollTo('contact')}
-        onAppClick={() => scrollTo('disc-app')}
-      />
+    <div className="min-h-screen bg-white text-[#18181B]">
+      <Header onBookClick={() => handleBookClick('15-Min Chemistry Call')} />
 
       <main id="main-content">
-        <AccessibilityBar
-          largeText={largeText}
-          onToggleLargeText={() => setLargeText((prev) => !prev)}
-          highContrast={highContrast}
-          onToggleHighContrast={() => setHighContrast((prev) => !prev)}
+        <Hero
+          onBookClick={() => handleBookClick('15-Min Chemistry Call')}
+          onQuizClick={() => scrollToSection('quiz')}
         />
-
-        {!isFocusMode && (
-          <>
-            <Hero
-              onBookClick={() => scrollTo('contact')}
-              onExploreAppClick={() => scrollTo('disc-app')}
-            />
-            <OfferSection onSelectOffer={handleSelectOffer} />
-          </>
-        )}
-
-        <DiscAppSection
-          onApplyScope={handleApplyScope}
-          isFocusMode={isFocusMode}
-          onToggleFocusMode={() => setIsFocusMode((prev) => !prev)}
-        />
-
-        {!isFocusMode && (
-          <>
-            <OutcomesSection />
-            <FacilitatorSection />
-            <ContactSection
-              prefilledScope={prefilledScope}
-              prefilledTeamSize={prefilledTeamSize}
-            />
-          </>
-        )}
+        <TrustBar />
+        <TeamCheckupQuiz onBookFromQuiz={(summary) => handleBookClick(summary)} />
+        <CaseStudiesSection />
+        <ServicesSection onSelectService={(service) => handleBookClick(service)} />
+        <FaqSection />
       </main>
 
-      {!isFocusMode && <Footer />}
+      <BookingFooterSection
+        prefilledTopic={prefilledTopic}
+        largeText={largeText}
+        onToggleLargeText={() => setLargeText((prev) => !prev)}
+      />
+
       <OfflineIndicator />
     </div>
   );
